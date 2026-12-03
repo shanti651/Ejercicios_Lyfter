@@ -1,7 +1,9 @@
 # Ignorar todas las carpetas __pycache__ y archivos .pyc de Python
 **/__pycache__/
 *.pyc
-
-# Ignorar la carpeta específica en la que estás trabajando
-Gestor\ de\ Finanzas\ Personales/
 .pytest_cache/
+
+
+# Ignorar archivos de datos locales
+datos_finanzas.json
+datos_salario.json
