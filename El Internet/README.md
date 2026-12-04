@@ -8,14 +8,14 @@
 
 1.4 El servidor, quien es el que guarda la informacion de lo que queremos ver, envia todo eso al cliente para que lo pueda visualizar. 
 
-1.5 HTTP funciona para ver las rutas, entonces cuando accedemos a www.youtube.com esa es una ruta pero al entrar a ver un video, esa ruta cambia, por ejemplo puede ser www.youtube.com/watch?v=6QSXbvmEEJM&list=RD6QSXbvmEEJM&start_radio=1, por lo cual ese request, apunta a ese path en especifico.
+1.5 HTTP funciona como un protocolo de solicitud y respuesta (request-response) que permite intercambiar datos entre el navegador y el servidor, además de manejar las rutas. Cuando accedemos a https://youtube.com, nuestro navegador envía un request apuntando a esa ruta principal, pero al entrar a ver un video esa ruta cambia por ejemplo a https://youtube.com, haciendo que el request apunte a ese path en específico para pedir ese video; luego el servidor procesa la petición y nos devuelve un response con el contenido para mostrarlo en pantalla. Por otro lado, HTTPS hace exactamente este mismo proceso, pero añade una capa de seguridad (cifrado) para que los datos y las rutas que viajan entre nuestro navegador y el servidor estén encriptados y nadie más pueda leerlos ni modificarlos en el camino
 
 # 2. Frontend y Backend en acción
 
 2.1 en una aap web para agendar citas, el **Frontend** es toda la parte visual que ve el cliente, por ejemplo: formulario de registro, el calendario interactivo para elegir fecha y hora, la lista de médicos/especialidades y los mensajes de confirmación o error, por otra parte, el **Backend** es la parte logica que esta oculta y las bases de datos que verifican si un Dr esta disponible tal dia a tal hora.
 
 2.2 Tres tecnologías posibles para cada uno.
-Para el Frontend: React, Angular o Node.js
+Para el Frontend: React, Angular o Svelte
 Para el Backend: Python, Java o Node.js 
 
 2.3 Los 2 son codigos aparte y se comunican a través de la red siguiendo este flujo:
@@ -54,7 +54,7 @@ Encontre una API llamada: **DragonballAPI** la cual tiene perosnajes de Dragon B
 4.4 Explicación técnica
 
 Consultar un personaje específico (Goku)
-El metodo HTTP utilizado fue GET , el Endpoint fue https://dragonball-api.com el Parámetro de ruta fue **/1** correspondiente al ID del personaje, sin body y este retorna un único objeto JSON con toda la información detallada del personaje (ID, nombre, nivel de Ki, descripción, imagen) además de objetos anidados con su planeta de origen (originPlanet) y un arreglo con todas sus transformaciones
+El metodo HTTP utilizado fue GET , el Endpoint fue https://dragonball-api.com/api/characters/1?id =1 el Parámetro de ruta fue **/1** correspondiente al ID del personaje, sin body y este retorna un único objeto JSON con toda la información detallada del personaje (ID, nombre, nivel de Ki, descripción, imagen) además de objetos anidados con su planeta de origen (originPlanet) y un arreglo con todas sus transformaciones
 
 
 4.5 Reflexión final
