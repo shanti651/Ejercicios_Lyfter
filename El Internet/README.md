@@ -54,8 +54,27 @@ Encontre una API llamada: **DragonballAPI** la cual tiene perosnajes de Dragon B
 4.4 Explicación técnica
 
 Consultar un personaje específico (Goku)
-El metodo HTTP utilizado fue GET , el Endpoint fue https://dragonball-api.com/api/characters/1?id =1 el Parámetro de ruta fue **/1** correspondiente al ID del personaje, sin body y este retorna un único objeto JSON con toda la información detallada del personaje (ID, nombre, nivel de Ki, descripción, imagen) además de objetos anidados con su planeta de origen (originPlanet) y un arreglo con todas sus transformaciones
-
+El metodo HTTP utilizado fue GET , el Endpoint fue https://dragonball-api.com/api/characters/1?id =1 el Parámetro de ruta fue **/1** correspondiente al ID del personaje, sin body y este retorna un único objeto JSON con toda la información detallada del personaje (ID, nombre, nivel de Ki, descripción, imagen) además de objetos anidados con su planeta de origen (originPlanet) y un arreglo con todas sus transformaciones.
+Adicional a la API de Dragon Ball, se utilizó para POST, el endpoint https://api.restful-api.dev/objects para crear un objeto, este no lleva un parametro pero lleva un body el cual fue este: 
+{
+  "name": "Santi Torrijos",
+  "data": {
+    "year": 1998,
+    "age": 28,
+    "nationality": "colombnian"
+    
+  }
+}
+con esto creamos un nuevo objeto. Luego, para PUT, modificamos el objeto, con este endpoint: https://api.restful-api.dev/objects/ff808181a2289a8e01a242cdccf125e1, el id, es el id con el que se creo el objeto en el POST y al modificarlo, tuvimos que hacer cambios en el BODY : {
+  "name": "Santi Torrijos 2",
+  "data": {
+    "year": 2000,
+    "age": 26,
+    "nationality": "costa rica"
+    
+  }
+}
+Y finalmente lo eliminamos nada mas poniendo en endpoint correspondiente que es el mismo para el PUT: https://api.restful-api.dev/objects/ff808181a2289a8e01a242cdccf125e1.
 
 4.5 Reflexión final
 Puse en practica lo aprendido en el modulo de El Internet poniendo en funcionamiento la teoria de REST y HTTP, ademas, entendí cómo el cliente solicita recursos específicos mediante URLs o Paths y cómo el servidor responde los códigos de estado estándar(ejemplo, 200 para éxito) y formato JSON. Ademas, me familiarice con Postman, es una herramienta muy util y relativamente facil de utilizar. Hare pruebas y ejercicios con APIs que sean de lectura y escritura para poder comprender mejor lo de body.
