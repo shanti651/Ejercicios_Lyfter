@@ -1,39 +1,40 @@
 CREATE TABLE products (
-	id INTEGER PRIMARY KEY,
-    code INT DEFAULT 0,
-	name VARCHAR(25) NOT NULL,
-	price FLOAT DEFAULT 0,
-	entry_date CURRENT_TIMESTAMP NOT NULL, 
-	brand VARCHAR(25) NOT NULL,
-	stock_available INT DEFAULT 0
-);
-
-CREATE TABLE products_per_invoice (
-	id INTEGER PRIMARY KEY,
-    quantity INT DEFAULT 0,
-	total_amount REAL DEFAULT 0,
-	products_id INTEGER REFERENCES products (id),
-    invoices_id INTEGER REFERENCES invoices (id)
+    id INTEGER PRIMARY KEY,
+    code INTEGER UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    price REAL NOT NULL DEFAULT 0,
+    entry_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    brand TEXT NOT NULL,
+    stock_available INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE invoices (
-	id INTEGER PRIMARY KEY,
-    invoice_number INT UNIQUE NOT NULL,
+    id INTEGER PRIMARY KEY,
+    invoice_number INTEGER UNIQUE NOT NULL,
     purchase_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
-	buyer_email TEXT NOT NULL,
-	total_amount REAL DEFAULT 0
+    buyer_email TEXT NOT NULL,
+    total_amount REAL NOT NULL DEFAULT 0
 );
 
 CREATE TABLE shopping_cart (
-	id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     buyer_email TEXT NOT NULL
 );
 
-CREATE TABLE products_shopping_cart (
-	id INTEGER PRIMARY KEY,
-    products_id INT REFERENCES products (id),
-    shopping_cart_id INT REFERENCES shopping_cart (id)
+CREATE TABLE products_per_invoice (
+    id INTEGER PRIMARY KEY,
+    quantity INTEGER NOT NULL DEFAULT 1,
+    total_amount REAL NOT NULL DEFAULT 0,
+    products_id INTEGER NOT NULL REFERENCES products(id),
+    invoices_id INTEGER NOT NULL REFERENCES invoices(id)
 );
+
+CREATE TABLE products_shopping_cart (
+    id INTEGER PRIMARY KEY,
+    products_id INTEGER NOT NULL REFERENCES products(id),
+    shopping_cart_id INTEGER NOT NULL REFERENCES shopping_cart(id)
+);
+
 
 ALTER TABLE invoices ADD COLUMN buyer_phone TEXT;
 ALTER TABLE invoices ADD COLUMN cashier_code TEXT;
@@ -59,23 +60,23 @@ INSERT INTO products_per_invoice (quantity, total_amount, products_id, invoices_
 (1, 100000, 3, 2);
 
 SELECT *
-    FROM products
+    FROM products;
 
 SELECT *
     FROM products
-    WHERE price > 2000
+    WHERE price > 50000;
 
 SELECT *
     FROM products_per_invoice
-    WHERE products_id = 1
+    WHERE products_id = 1;
 
-SELECT products_id, SUM(quantity) AS total_unidades, SUM(total_amount) AS total_comprado
+SELECT products_id, SUM(quantity) AS total_units, SUM(total_amount) AS total_amount
     FROM products_per_invoice
     GROUP BY products_id;
 
 SELECT *
     FROM invoices
-    WHERE buyer_email = "angelot@gmail.com"
+    WHERE buyer_email = "angelot@gmail.com";
 
 SELECT * 
     FROM invoices 
@@ -108,4 +109,5 @@ puede insertar una tabla por comando y no se
 pueden modificar, si esta mal, hay que hacerla 
 de nuevo*/
 
-
+INSERT INTO products (code, name, price, brand, stock_available, entry_date)
+    VALUES(1, "Pan de Queso", 55000, "maiz", 100, CURRENT_TIMESTAMP);
