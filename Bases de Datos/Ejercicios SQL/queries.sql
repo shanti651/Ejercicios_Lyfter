@@ -54,6 +54,9 @@ INSERT INTO invoices (invoice_number, purchase_date, buyer_email, total_amount, 
     VALUES(002, CURRENT_TIMESTAMP, "angelot@gmail.com", 40000, "+50689657428", "CAJ007"),
     (003, CURRENT_TIMESTAMP, "angelot@gmail.com", 100000, "+50689657428", "CAJ007");
 
+INSERT INTO products (code, name, price, brand, stock_available, entry_date)
+    VALUES(5, "Pan de Queso", 55000, "maiz", 100, CURRENT_TIMESTAMP);
+
 INSERT INTO products_per_invoice (quantity, total_amount, products_id, invoices_id) VALUES
 (1, 60000, 1, 1), 
 (1, 40000, 2, 1),  
@@ -109,5 +112,4 @@ puede insertar una tabla por comando y no se
 pueden modificar, si esta mal, hay que hacerla 
 de nuevo*/
 
-INSERT INTO products (code, name, price, brand, stock_available, entry_date)
-    VALUES(1, "Pan de Queso", 55000, "maiz", 100, CURRENT_TIMESTAMP);
+
