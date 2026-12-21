@@ -49,6 +49,7 @@
 # Paso 3: Tercera Forma Normal (3FN) — Solución Final
 * Cumple con la 2FN.
 * Se eliminan las *dependencias transitivas*
+Justificación: en la tabla Orders_2FN se detectó que Customer Name y Customer Phone dependían del cliente y no directamente de la orden (Order ID), lo que hacía que los datos de un mismo cliente (como Claire) se repitieran cada vez que hacía un pedido nuevo. Para evitar esta redundancia y posibles errores al actualizar sus datos, se separó la información del cliente a una tabla propia llamada Customers con su Customer ID, y se dejó solo ese ID como llave foránea en Orders.
 
 # 1. Tabla: Customers
 |CustomerID (PK)|Customer Name|Customer Phone
