@@ -15,4 +15,10 @@ Odd = {1,3,5,7,9}
 {1,3,5,7,9}
 
 5. C(Odd-All)
-{1,3,5,7,9}
+Odd-All = {2,4,6,8,10}
+C({2,4,6,8,10}) = {1,3,5,7,9} YO HACIA ESTO, sin ver que al hacer esto estaba haciendo ALL-ODD
+
+Coreccion: 
+C(Odd-All)
+Odd-All = {}
+C({}) = {1,2,3,4,5,6,7,8,9,10}

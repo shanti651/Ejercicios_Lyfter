@@ -52,7 +52,7 @@ DROP TABLE IF EXISTS books;
 
 SELECT books.name, authors.name 
 FROM books 
-INNER JOIN authors 
+LEFT JOIN authors 
 ON books.author = authors.id
 
 SELECT books.name, authors.name
@@ -74,7 +74,7 @@ FROM authors
 LEFT JOIN books ON authors.id = books.author
 WHERE books.author IS NULL;
 
-SELECT books.name
+SELECT DISTINCT books.name
 FROM rents
 INNER JOIN books 
 ON rents.book_id = books.id
