@@ -1,4 +1,6 @@
-SET search_path TO ejercicio_transacciones;
+CREATE SCHEMA IF NOT EXISTS transactions_exercise;
+SET search_path TO transactions_exercise;
+
 
 CREATE TABLE products (
     product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
